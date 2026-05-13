@@ -1,6 +1,6 @@
 """
 THREAT INTEL Dashboard v1.0
-Sistem Deteksi Ancaman & Disinformasi — Ruang Digital Indonesia
+Sistem Deteksi Ancaman &amp; Disinformasi &#8212; Ruang Digital Indonesia
 """
 import streamlit as st
 import pandas as pd
@@ -326,26 +326,24 @@ now_str = datetime.now().strftime("%d %b %Y %H:%M")
 unread  = count_unread_alerts()
 alert_badge = f'<span class="threat-badge">⚠ {unread} ALERT BARU</span>' if unread > 0 else ""
 
-st.markdown(f"""
-<div class="threat-header">
-    <div style="display:flex;justify-content:space-between;align-items:flex-start">
-        <div>
-            <div class="threat-title">⚠ THREAT INTELLIGENCE DASHBOARD</div>
-            <div class="threat-sub">Sistem Deteksi Ancaman & Disinformasi — Ruang Digital Indonesia</div>
-            <div style="margin-top:8px">
-                <span class="threat-badge">AKTIF</span>
-                <span class="threat-badge yellow">MONITORING</span>
-                {alert_badge}
-            </div>
-        </div>
-        <div style="font-family:'DM Mono',monospace;font-size:.72rem;
-                    color:rgba(231,76,60,.5);text-align:right">
-            {now_str}<br>
-            <span style="color:rgba(231,76,60,.25)">SYSTEM: ONLINE</span>
-        </div>
-    </div>
-</div>
-""", unsafe_allow_html=True)
+_header_html = (
+    "<div class=\"threat-header\">"
+    "<div style=\"display:flex;justify-content:space-between;align-items:flex-start\">"
+    "<div>"
+    "<div class=\"threat-title\">&#9888; THREAT INTELLIGENCE DASHBOARD</div>"
+    "<div class=\"threat-sub\">Sistem Deteksi Ancaman &amp; Disinformasi &#8212; Ruang Digital Indonesia</div>"
+    "<div style=\"margin-top:8px\">"
+    "<span class=\"threat-badge\">AKTIF</span>"
+    "<span class=\"threat-badge yellow\">MONITORING</span>"
+    + (f"<span class=\"threat-badge\">&#9888; {unread} ALERT BARU</span>" if unread > 0 else "")
+    + "</div></div>"
+    f"<div style=\"font-family:'DM Mono',monospace;font-size:.72rem;"
+    f"color:rgba(231,76,60,.5);text-align:right\">"
+    f"{now_str}<br>"
+    f"<span style=\"color:rgba(231,76,60,.25)\">SYSTEM: ONLINE</span>"
+    "</div></div></div>"
+)
+st.markdown(_header_html, unsafe_allow_html=True)
 
 if not monitor_id:
     st.info("👆 Tambahkan keyword monitoring di sidebar untuk memulai.")
@@ -728,7 +726,7 @@ with tab3:
 # TAB 4 — NARRATIVE WEB
 # ══════════════════════════════════════════════════════════════════════════════
 with tab4:
-    st.markdown('<div class="section-title">PETA NARASI & JARINGAN PENYEBARAN</div>',
+    st.markdown('<div class="section-title">PETA NARASI &amp; JARINGAN PENYEBARAN</div>',
                 unsafe_allow_html=True)
 
     if df_narr.empty:
