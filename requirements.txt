@@ -1,0 +1,10 @@
+# THREAT INTEL Dashboard v1.0 — Dependencies
+# Install: pip install -r requirements.txt
+
+streamlit>=1.28.0
+pandas>=2.0.0
+numpy>=1.24.0
+plotly>=5.15.0
+networkx>=3.0
+requests>=2.31.0
+textblob>=0.17.1
