@@ -278,7 +278,7 @@ def compute_spread_rate(articles: list) -> dict:
             return {"score": 0, "velocity": 0, "peak_hour": "N/A", "trend": "stable"}
 
         # Volume per jam
-        df["hour"] = df["published_at"].dt.floor("H")
+        df["hour"] = df["published_at"].dt.floor("h")
         hourly    = df.groupby("hour").size()
 
         velocity   = float(hourly.mean())

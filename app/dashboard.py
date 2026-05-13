@@ -862,7 +862,7 @@ with tab5:
     # Volume per jam
     df_ts2 = df_art.dropna(subset=["published_at"]).copy()
     if not df_ts2.empty:
-        df_ts2["hour"] = df_ts2["published_at"].dt.floor("H")
+        df_ts2["hour"] = df_ts2["published_at"].dt.floor("h")
         hourly = df_ts2.groupby("hour").agg(
             count=("id","count"),
             avg_threat=("threat_score","mean"),
